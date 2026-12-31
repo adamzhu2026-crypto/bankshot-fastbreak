@@ -1,0 +1,52 @@
+Blender 4.5.18 LTS | EEVEE | Windows x64 / 2026-12-31
+blender -b --factory-startup --disable-autoexec --offline-mode 01_project/BANKSHOT.blend --python-exit-code 13 -t 3 --python 01_project/verify.py -- images
+PASS 01 timeline and units
+SETTINGS PNG 16 RGB 1280 720 100 BLENDER_EEVEE_NEXT 8 Standard //..\04_render\SH01\####
+PASS 02 RGB16 and EEVEE settings
+PASS 03 self contained and keyed
+PASS 04 bound cameras vs shotlist
+PASS 05 six 15-bone rigs with bound geometry
+PASS 06 two baskets, court, animated ball and net
+META skin count [12, 15, 13, 13, 12, 15]
+META skin groups [12, 15, 13, 13, 12, 15] palm samples 85236
+META 7662 232 166
+GRIP 15 (0.13171962020823502, (231, 'RED07', '.L')) (0.13172059535257635, (524, 'RED07', '.R')) ankles 0.098 floor 0.118
+HEIGHT [(1, (-9.1717, -3.0402, 1.1333)), (156, (-2.1, -2.398, 1.75)), (181, (-0.5387, -0.9268, 2.5868)), (209, (1.21, 0.721, 1.502)), (371, (5.091, 1.8451, 0.118)), (524, (7.11, 0.0, 2.47)), (540, (7.622, 0.0, 3.3327)), (560, (8.262, 0.0, 3.43)), (569, (8.0442, 0.0, 3.1182)), (570, (8.02, 0.0, 3.0699)), (571, (7.9958, 0.0, 3.0189)), (572, (7.9716, 0.0, 2.9652)), (590, (7.536, 0.0, 1.5323)), (720, (5.0651, -0.5908, 0.4111))] jumps [('RED07', 1.47), ('BLUE13', 1.251)]
+FLOOR 1.1147273748821756e-06 (0.6921544891060495, 287) [(235, 1.813, 1.919, 3.351, 1.109), (289, 3.004, 2.657, 3.35, 1.11), (344, 4.192, 3.1, 3.35, 1.11), (465, 5.961, 5.338, 5.406, -1.303)] step 0.13493366493798797
+CAMERA (0.1208229511976242, 602) dolly [4.851, 20.12, 3.077, 10.159] gravity 6.011962890625083e-07 clearance (0.07696494407384319, 572) net 1.2366763353347778 center (0.0, 570)
+PASS 07 grip stations, dribble lows and floor
+PASS 08 lob, jump and ballistic arcs
+PASS 09 off the board, through the rim, net response
+PASS 10 four tracking moves, ball framed through basket
+PASS 11 set screen, dribbler passes screener, defender detours, roll
+PALM min sampled gap mm 0.0893 max station gap mm 0.0918 samples 309 peak degrees per frame 12.8379
+FRAME minimum projected sphere margin (0.08903945396525678, 602)
+PASS 13 animated palm and finger samples vs ideal ball
+PASS 14 jersey and limb skin, camera focus and projected margin
+PASS 12 720 numbered RGB16 PNG frames
+VERIFIED BANKSHOT
+-- test-short [expected exit code 13]
+RuntimeError: 01 timeline and units
+-- test-format [expected exit code 13]
+RuntimeError: 02 RGB16 and EEVEE settings
+-- test-cut [expected exit code 13]
+RuntimeError: 04 bound cameras vs shotlist
+-- test-ball [expected exit code 13]
+RuntimeError: 06 two baskets, court, animated ball and net
+-- test-hand [expected exit code 13]
+RuntimeError: 07 grip stations, dribble lows and floor
+-- test-ring [expected exit code 13]
+RuntimeError: 09 off the board, through the rim, net response
+
+FFmpeg 7.1
+python 05_edit/encode.py ffmpeg
+DECODE BANKSHOT.mp4 1280 720 30.0 s 14907591
+DECODE SH01_proxy.mp4 640 180 7.5 s 404100
+SHEET SH01 ['0001.png', '0090.png', '0180.png']
+DECODE SH02_proxy.mp4 640 180 7.5 s 479084
+SHEET SH02 ['0181.png', '0270.png', '0360.png']
+DECODE SH03_proxy.mp4 640 180 7.5 s 508708
+SHEET SH03 ['0361.png', '0450.png', '0540.png']
+DECODE SH04_proxy.mp4 640 180 7.5 s 376820
+SHEET SH04 ['0541.png', '0630.png', '0720.png']
+FINISHED

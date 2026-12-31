@@ -1,0 +1,5 @@
+shot,name,frame_in,frame_out,frames,camera,lens_in_mm,lens_out_mm
+SH01,Run the lane,1,180,180,CAM_SH01,30,34
+SH02,The lob and screen,181,360,180,CAM_SH02,39,37
+SH03,Slip the switch,361,540,180,CAM_SH03,40,47
+SH04,Off the glass,541,720,180,CAM_SH04,47,35
